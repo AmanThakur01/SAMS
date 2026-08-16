@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Fee Payment Reminder</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 0; }
+    .wrapper { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .header { background: linear-gradient(135deg, #3182ce, #2c5282); padding: 36px 40px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 24px; }
+    .header .icon { font-size: 48px; margin-bottom: 12px; }
+    .body { padding: 36px 40px; color: #2d3748; }
+    .body p { line-height: 1.7; font-size: 15px; margin: 0 0 16px; }
+    .due-box { text-align: center; background: #ebf8ff; border: 2px solid #90cdf4; border-radius: 10px; padding: 24px; margin: 24px 0; }
+    .due-box .label { color: #2c5282; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+    .due-box .amount { font-size: 40px; font-weight: 700; color: #2b6cb0; margin: 8px 0 0; }
+    .info-box { border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden; margin: 24px 0; }
+    .info-box table { width: 100%; border-collapse: collapse; }
+    .info-box td { padding: 12px 16px; font-size: 14px; border-bottom: 1px solid #edf2f7; }
+    .info-box tr:last-child td { border-bottom: none; }
+    .info-box td:first-child { color: #718096; background: #f7fafc; width: 40%; }
+    .info-box td:last-child { color: #2d3748; font-weight: 500; }
+    .due-date-badge { display: inline-block; background: #fed7d7; color: #c53030; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 13px; }
+    .cta { text-align: center; margin: 28px 0 10px; }
+    .cta a { background: #3182ce; color: #fff; text-decoration: none; padding: 13px 32px; border-radius: 6px; font-weight: 600; font-size: 15px; display: inline-block; }
+    .footer { background: #f7fafc; padding: 20px 40px; text-align: center; font-size: 12px; color: #a0aec0; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <div class="icon">💳</div>
+      <h1>Fee Payment Reminder</h1>
+    </div>
+    <div class="body">
+      <p>Dear <strong>{{ parent_name }}</strong>,</p>
+      <p>This is a friendly reminder that the course fee for your ward <strong>{{ student_name }}</strong> is still pending. Please arrange payment at the earliest to avoid any disruption to their enrolment.</p>
+
+      <div class="due-box">
+        <div class="label">Amount Due</div>
+        <div class="amount">₹{{ amount }}</div>
+      </div>
+
+      <div class="info-box">
+        <table>
+          <tr>
+            <td>Student Name</td>
+            <td>{{ student_name }}</td>
+          </tr>
+          <tr>
+            <td>Course</td>
+            <td>{{ course_name }}</td>
+          </tr>
+          <tr>
+            <td>Due Date</td>
+            <td><span class="due-date-badge">{{ due_date }}</span></td>
+          </tr>
+          <tr>
+            <td>Institution</td>
+            <td>{{ institution_name }}</td>
+          </tr>
+        </table>
+      </div>
+
+      <p>You can pay online through the SAMS student portal using UPI, Net Banking, or Credit/Debit Card via Razorpay, or visit the accounts office for cash payment.</p>
+
+      <div class="cta">
+        <a href="#">Pay Online Now</a>
+      </div>
+    </div>
+    <div class="footer">
+      <p>Automated reminder from <strong>{{ institution_name }}</strong> — SAMS Fee Management</p>
+    </div>
+  </div>
+</body>
+</html>

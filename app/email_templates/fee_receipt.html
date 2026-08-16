@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Fee Payment Receipt</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 0; }
+    .wrapper { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .header { background: linear-gradient(135deg, #667eea, #764ba2); padding: 36px 40px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 24px; }
+    .header .icon { font-size: 48px; margin-bottom: 12px; }
+    .receipt-number { color: rgba(255,255,255,0.8); font-size: 13px; margin-top: 8px; }
+    .body { padding: 36px 40px; color: #2d3748; }
+    .body p { line-height: 1.7; font-size: 15px; margin: 0 0 16px; }
+    .amount-box { text-align: center; background: linear-gradient(135deg, #667eea15, #764ba215); border: 2px solid #667eea40; border-radius: 10px; padding: 24px; margin: 24px 0; }
+    .amount-box .label { color: #718096; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+    .amount-box .amount { font-size: 42px; font-weight: 700; color: #553c9a; margin: 8px 0 0; }
+    .amount-box .currency { font-size: 24px; vertical-align: super; }
+    .info-box { border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden; margin: 24px 0; }
+    .info-box table { width: 100%; border-collapse: collapse; }
+    .info-box td { padding: 12px 16px; font-size: 14px; border-bottom: 1px solid #edf2f7; }
+    .info-box tr:last-child td { border-bottom: none; }
+    .info-box td:first-child { color: #718096; background: #f7fafc; width: 40%; font-weight: 500; }
+    .info-box td:last-child { color: #2d3748; }
+    .paid-badge { display: inline-flex; align-items: center; gap: 6px; background: #c6f6d5; color: #276749; padding: 5px 14px; border-radius: 20px; font-weight: 700; font-size: 13px; }
+    .footer { background: #f7fafc; padding: 20px 40px; text-align: center; font-size: 12px; color: #a0aec0; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <div class="icon">🧾</div>
+      <h1>Payment Receipt</h1>
+      <div class="receipt-number">Transaction ID: {{ payment_id }}</div>
+    </div>
+    <div class="body">
+      <p>Dear <strong>{{ student_name }}</strong>,</p>
+      <p>Your fee payment has been successfully received. Please keep this receipt for your records.</p>
+
+      <div class="amount-box">
+        <div class="label">Amount Paid</div>
+        <div class="amount"><span class="currency">₹</span>{{ amount }}</div>
+      </div>
+
+      <div class="info-box">
+        <table>
+          <tr>
+            <td>Student Name</td>
+            <td>{{ student_name }}</td>
+          </tr>
+          <tr>
+            <td>Course</td>
+            <td>{{ course_name }}</td>
+          </tr>
+          <tr>
+            <td>Payment Date</td>
+            <td>{{ paid_at }}</td>
+          </tr>
+          <tr>
+            <td>Transaction ID</td>
+            <td>{{ payment_id }}</td>
+          </tr>
+          <tr>
+            <td>Payment Status</td>
+            <td><span class="paid-badge">✓ Paid</span></td>
+          </tr>
+          <tr>
+            <td>Institution</td>
+            <td>{{ institution_name }}</td>
+          </tr>
+        </table>
+      </div>
+
+      <p>Thank you for your timely payment. If you have any questions, please contact our accounts office.</p>
+    </div>
+    <div class="footer">
+      <p>Official receipt from <strong>{{ institution_name }}</strong> — SAMS Fee Management</p>
+    </div>
+  </div>
+</body>
+</html>

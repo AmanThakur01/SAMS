@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Dress Code Violation</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 0; }
+    .wrapper { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .header { background: linear-gradient(135deg, #ed8936, #dd6b20); padding: 36px 40px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 24px; }
+    .header .icon { font-size: 48px; margin-bottom: 12px; }
+    .body { padding: 36px 40px; color: #2d3748; }
+    .body p { line-height: 1.7; font-size: 15px; margin: 0 0 16px; }
+    .info-box { background: #fffaf0; border-left: 4px solid #ed8936; border-radius: 6px; padding: 16px 20px; margin: 24px 0; }
+    .info-box table { width: 100%; border-collapse: collapse; }
+    .info-box td { padding: 6px 0; font-size: 14px; }
+    .info-box td:first-child { color: #718096; width: 40%; }
+    .info-box td:last-child { color: #2d3748; font-weight: 600; }
+    .badge { display: inline-block; background: #fed7aa; color: #c05621; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 4px; }
+    .footer { background: #f7fafc; padding: 20px 40px; text-align: center; font-size: 12px; color: #a0aec0; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <div class="icon">👔</div>
+      <h1>Dress Code Violation</h1>
+    </div>
+    <div class="body">
+      <p>Dear <strong>{{ parent_name }}</strong>,</p>
+      <p>Our AI attendance system detected that your ward was present today but <strong>not wearing the required uniform</strong>. Dress code compliance is mandatory at {{ institution_name }}.</p>
+
+      <div class="info-box">
+        <table>
+          <tr>
+            <td>Student Name</td>
+            <td>{{ student_name }}</td>
+          </tr>
+          <tr>
+            <td>Date</td>
+            <td>{{ date }}</td>
+          </tr>
+          <tr>
+            <td>Course / Class</td>
+            <td>{{ course_name }}</td>
+          </tr>
+          <tr>
+            <td>Required Dress</td>
+            <td><span class="badge">{{ expected_dress }}</span></td>
+          </tr>
+        </table>
+      </div>
+
+      <p>Please ensure your ward wears the proper uniform on all future class days to avoid further violations. Repeated violations may result in disciplinary action as per our institution's code of conduct.</p>
+
+      <p>Thank you for your understanding and cooperation.</p>
+    </div>
+    <div class="footer">
+      <p>Automated alert from <strong>{{ institution_name }}</strong> — SAMS Dress Compliance Module</p>
+    </div>
+  </div>
+</body>
+</html>

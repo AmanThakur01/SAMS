@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Announcement</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 0; }
+    .wrapper { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .header { background: linear-gradient(135deg, #805ad5, #6b46c1); padding: 36px 40px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 24px; }
+    .header .icon { font-size: 48px; margin-bottom: 12px; }
+    .header .subtitle { color: rgba(255,255,255,0.8); font-size: 13px; margin-top: 8px; }
+    .body { padding: 36px 40px; color: #2d3748; }
+    .body p { line-height: 1.7; font-size: 15px; margin: 0 0 16px; }
+    .announcement-box { background: #faf5ff; border: 2px solid #d6bcfa; border-radius: 10px; padding: 28px; margin: 24px 0; text-align: center; }
+    .announcement-box .title { font-size: 20px; font-weight: 700; color: #553c9a; margin-bottom: 12px; }
+    .announcement-box .message { font-size: 15px; color: #44337a; line-height: 1.7; }
+    .date-chip { display: inline-block; background: #e9d8fd; color: #553c9a; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 16px; }
+    .footer { background: #f7fafc; padding: 20px 40px; text-align: center; font-size: 12px; color: #a0aec0; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <div class="icon">📢</div>
+      <h1>Institution Announcement</h1>
+      <div class="subtitle">{{ institution_name }}</div>
+    </div>
+    <div class="body">
+      <p>Dear <strong>{{ student_name }}</strong>,</p>
+      <p>Please read the following important announcement from {{ institution_name }}:</p>
+
+      <div class="announcement-box">
+        <div class="title">{{ title }}</div>
+        <div class="message">{{ message }}</div>
+        {% if date %}
+        <div class="date-chip">📅 {{ date }}</div>
+        {% endif %}
+      </div>
+
+      <p>For any queries regarding this announcement, please contact the administration office or check the SAMS portal for updates.</p>
+    </div>
+    <div class="footer">
+      <p>Official notice from <strong>{{ institution_name }}</strong> — SAMS Notification System</p>
+    </div>
+  </div>
+</body>
+</html>

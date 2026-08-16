@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Leave Application Status</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 0; }
+    .wrapper { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .header-approved { background: linear-gradient(135deg, #38a169, #276749); padding: 36px 40px; text-align: center; }
+    .header-rejected { background: linear-gradient(135deg, #e53e3e, #c53030); padding: 36px 40px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 24px; }
+    .header .icon { font-size: 48px; margin-bottom: 12px; }
+    .body { padding: 36px 40px; color: #2d3748; }
+    .body p { line-height: 1.7; font-size: 15px; margin: 0 0 16px; }
+    .info-box { background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 16px 20px; margin: 24px 0; }
+    .info-box table { width: 100%; border-collapse: collapse; }
+    .info-box td { padding: 8px 0; font-size: 14px; border-bottom: 1px solid #edf2f7; }
+    .info-box tr:last-child td { border-bottom: none; }
+    .info-box td:first-child { color: #718096; width: 40%; }
+    .info-box td:last-child { color: #2d3748; font-weight: 600; }
+    .badge-approved { display: inline-block; background: #c6f6d5; color: #276749; padding: 4px 14px; border-radius: 20px; font-weight: 700; }
+    .badge-rejected { display: inline-block; background: #fed7d7; color: #c53030; padding: 4px 14px; border-radius: 20px; font-weight: 700; }
+    .remark-box { background: #ebf8ff; border-left: 4px solid #3182ce; border-radius: 6px; padding: 14px 20px; margin: 20px 0; font-size: 14px; color: #2c5282; }
+    .footer { background: #f7fafc; padding: 20px 40px; text-align: center; font-size: 12px; color: #a0aec0; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="{% if status == 'approved' %}header-approved{% else %}header-rejected{% endif %} header">
+      <div class="icon">{% if status == 'approved' %}✅{% else %}❌{% endif %}</div>
+      <h1>Leave {% if status == 'approved' %}Approved{% else %}Rejected{% endif %}</h1>
+    </div>
+    <div class="body">
+      <p>Dear <strong>{{ student_name }}</strong>,</p>
+      <p>Your leave application has been reviewed. Here is the decision:</p>
+
+      <div class="info-box">
+        <table>
+          <tr>
+            <td>From Date</td>
+            <td>{{ from_date }}</td>
+          </tr>
+          <tr>
+            <td>To Date</td>
+            <td>{{ to_date }}</td>
+          </tr>
+          <tr>
+            <td>Decision</td>
+            <td>
+              {% if status == 'approved' %}
+                <span class="badge-approved">Approved</span>
+              {% else %}
+                <span class="badge-rejected">Rejected</span>
+              {% endif %}
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      {% if admin_remark and admin_remark != '—' %}
+      <div class="remark-box">
+        <strong>Admin Remark:</strong> {{ admin_remark }}
+      </div>
+      {% endif %}
+
+      {% if status == 'approved' %}
+      <p>Your leave has been approved. Please ensure you complete any missed coursework upon your return.</p>
+      {% else %}
+      <p>Your leave application was not approved. If you believe this is an error, please contact the administration office directly.</p>
+      {% endif %}
+    </div>
+    <div class="footer">
+      <p>Automated notification from <strong>{{ institution_name }}</strong> — SAMS Leave Management</p>
+    </div>
+  </div>
+</body>
+</html>
